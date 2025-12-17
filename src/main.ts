@@ -3,6 +3,9 @@ import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
+
+  console.log(process.env.DB_HOST);
+
  const app = await NestFactory.create(AppModule);
 
   process.env.TZ = '-03:00';

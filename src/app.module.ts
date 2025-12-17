@@ -1,9 +1,15 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
 
 @Module({
   imports: [
+
+    ConfigModule.forRoot({
+      isGlobal: true, // deixa o .env disponível no projeto inteiro
+    }),
+
     TypeOrmModule.forRoot({
       type: 'mysql',
       host: 'localhost',
