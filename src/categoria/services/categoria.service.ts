@@ -13,7 +13,7 @@ export class CategoriaService {
 
     async findAll(): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
-            
+
         });
     }
 
@@ -23,7 +23,7 @@ export class CategoriaService {
             where: {
                 id
             },
-           
+
         });
 
         if (!categoria)
@@ -51,11 +51,16 @@ export class CategoriaService {
         return await this.categoriaRepository.save(categoria);
     }
 
-    async delete(id: number): Promise<DeleteResult> {
+    async delete(id: number): Promise<{ message: string }> {
 
         await this.findById(id);
 
-        return await this.categoriaRepository.delete(id);
+        await this.categoriaRepository.delete(id);
+
+
+        return {
+            message:'Categoria removida com sucesso'
+        };
 
     }
 
